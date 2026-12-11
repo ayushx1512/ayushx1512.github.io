@@ -32,7 +32,7 @@ footer{padding:35px 0 45px;display:flex;justify-content:space-between;color:#7f8
 .portrait-ring{width:258px;height:310px;padding:8px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,rgba(255,255,255,.65),rgba(183,255,101,.22),rgba(114,229,255,.35));box-shadow:0 0 55px rgba(114,229,255,.19),inset 0 0 18px rgba(255,255,255,.22);position:relative;z-index:1;animation:none!important}
 .profile-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center 34%;border-radius:inherit;border:1px solid rgba(255,255,255,.32);filter:saturate(.96) contrast(1.02)}
 .portrait-tag{position:absolute;z-index:2;padding:9px 12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,17,28,.58);backdrop-filter:blur(14px);border-radius:11px;font:9px 'DM Mono';letter-spacing:1px;color:#dce8f1;box-shadow:0 10px 25px rgba(0,0,0,.2)}
-.tag-top{top:30px;right:25px;color:var(--green)}.tag-bottom{bottom:55px;left:22px}
+.tag-top{top:30px;right:25px;color:var(--green)}.tag-bottom{bottom:12px;left:22px;z-index:3;max-width:calc(100% - 44px)}
 @keyframes portraitFloat{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-10px) rotate(-1deg)}}
 .hero-card{transition:none;transform-origin:center;will-change:transform}
 .portrait-ring{animation:none!important}
@@ -234,6 +234,30 @@ body::before{
 .project-dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.project-link-status{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.045);color:#8f9cad;font:10px 'DM Mono';letter-spacing:.4px;cursor:not-allowed;opacity:.88}.project-link-status:before{content:"◷";font-size:13px;color:var(--green)}
 @media(max-width:600px){#projectModal{padding:12px}.project-dialog{max-height:88vh;border-radius:20px}.project-info>div:after{font-size:8px}}
 @media(prefers-reduced-motion:reduce){#projectModal,.project-dialog{transition:none}}
+
+
+/* V6.8.2 — keep portrait captions below the photo, never over the face */
+.portrait-visual{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:10px !important;
+  height:410px !important;
+  padding:18px 12px !important;
+  overflow:hidden;
+}
+.portrait-orbit{position:absolute !important;top:50%;left:50%;transform:translate(-50%,-58%) rotateX(66deg) rotate(-24deg) !important;pointer-events:none}
+.portrait-ring{flex:0 0 auto;z-index:1}
+.portrait-tag.tag-top{position:absolute;top:18px;right:18px}
+.portrait-tag.tag-bottom{position:relative !important;inset:auto !important;left:auto !important;bottom:auto !important;z-index:2;display:inline-block;max-width:100%;margin:0;text-align:center}
+.portrait-visual .visual-label{position:relative !important;left:auto !important;bottom:auto !important;z-index:2;margin:0;text-align:center;line-height:1.5}
+@media(max-width:600px){
+  .portrait-visual{height:390px !important;gap:9px !important}
+  .portrait-ring{width:210px;height:260px}
+  .portrait-orbit{width:260px;height:260px}
+  .portrait-tag.tag-top{right:12px;top:12px}
+}
 
 </style>
 </head>
